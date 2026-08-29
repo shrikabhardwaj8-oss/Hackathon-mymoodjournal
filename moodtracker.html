@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f5eaff;
+        }
+
+        h1 {
+            color: purple;
+        }
+
+        .box {
+            background-color: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            margin-top: 15px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>🌸🌸 My Mood Journal 🌸🌸</h1>
+
+        <h3>How are you feeling today?</h3>
+
+        <button onclick="mood('😊 Happy')">😊 Happy</button>
+        <button onclick="mood('🙂 Good')">🙂 Good</button>
+        <button onclick="mood('😐 Okay')">😐 Okay</button>
+        <button onclick="mood('😔 Sad')">😔 Sad</button>
+
+        <h3>Write your thoughts</h3>
+
+        <textarea id="journal"
+            placeholder="Write something here..."></textarea>
+
+        <br>
+
+        <button onclick="saveEntry()">Save Entry</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let selectedMood = "";
+
+        function mood(value) {
+            selectedMood = value;
+        }
+
+        function saveEntry() {
+
+            let text = document.getElementById("journal").value;
+
+            if (selectedMood == "") {
+                alert("Please select your mood!");
+                return;
+            }
+
+            if (text == "") {
+                alert("Please write something!");
+                return;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Today's Mood: " + selectedMood +
+                "<br><br>Your Journal:<br>" + text;
+        }
+
+    </script>
+
+</body>
+</html>
